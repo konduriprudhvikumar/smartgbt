@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SmartGPT</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static',
+      filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>SmartGPT</h1>
+
+      <p>AI-Powered Conversational Assistant</p>
+
+      <form method="POST">
+        <textarea
+          name="question"
+          placeholder="Ask anything..."
+          required
+        ></textarea>
+
+        <br />
+
+        <button type="submit">Ask SmartGPT</button>
+      </form>
+
+      {% if answer %}
+
+      <div class="response">
+        <h3>Response</h3>
+
+        <p>{{ answer }}</p>
+      </div>
+
+      {% endif %}
+    </div>
+  </body>
+</html>
